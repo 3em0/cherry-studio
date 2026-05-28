@@ -173,7 +173,9 @@ function PaintingSelect<TValue extends SelectValueType = string>({
       <SelectTrigger className={cn('h-9 min-h-9 w-full shrink-0', className)} style={style}>
         <SelectValue placeholder={placeholder}>{selectedLabel}</SelectValue>
       </SelectTrigger>
-      <SelectContent className={contentClassName}>
+      <SelectContent
+        className={cn('min-w-[var(--radix-select-trigger-width)]', contentClassName)}
+        position="item-aligned">
         {groups.map((group, groupIndex) => (
           <SelectGroup key={groupIndex}>
             {group.label && <SelectLabel>{group.label}</SelectLabel>}
